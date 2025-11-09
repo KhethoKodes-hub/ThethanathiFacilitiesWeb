@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thetha Nathi Facilities Group | Professional Cleaning Services</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --secondary-orange: #ff6b00;
+            --dark-blue: #003d82;
+            --light-gray: #f8f9fa;
+            --text-dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 86, 179, 0.1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-30px) translateX(20px) scale(1.05);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes popBubble {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .bubble.floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .bubble.popping {
+            animation: popBubble 0.6s ease-out forwards;
+        }
+        
+        .navbar {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 86, 179, 0.9), rgba(0, 61, 130, 0.9)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.05), rgba(0, 61, 130, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        .stats-section {
+            background: var(--light-gray);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover .stat-number {
+            transform: scale(1.1);
+        }
+        
+        /* Button Styles with Pop Animation */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.3);
+        }
+        
+        .btn-primary:active {
+            animation: buttonPop 0.3s ease;
+        }
+        
+        @keyframes buttonPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1.05); }
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-outline-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+        
+        .btn-outline-primary:hover {
+            color: white;
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .btn-outline-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-light {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-light:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline-light {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-orange);
+            border-radius: 2px;
+        }
+        
+        .testimonial-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .certification-badge {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .certification-badge:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sustainability-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sustainability-icon:hover {
+            transform: scale(1.15);
+            background: rgba(0, 86, 179, 0.1);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            border-radius: 20px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        /* Click Bubble Effect */
+        .click-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 86, 179, 0.4), transparent);
+            pointer-events: none;
+            z-index: 9999;
+            animation: clickBubblePop 0.8s ease-out forwards;
+        }
+        
+        @keyframes clickBubblePop {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Add to your existing CSS */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Optimize bubble performance */
+.bubble {
+    will-change: transform, opacity;
+}
+
+/* Limit animations on mobile */
+@media (max-width: 768px) {
+    .bubble {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Floating Bubbles Container -->
+    <div id="bubbles-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://tnifacilitiesgroup.co.za/wp-content/uploads/2023/10/tni-logo.png" alt="TNI Facilities" height="50">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certifications">ISO Certified</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary ms-lg-3">Get Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Professional Cleaning Services You Can Trust</h1>
+                    <p class="lead mb-4">NCCA registered and ISO 9001:2015 certified cleaning specialists with over 14 years of experience serving Gauteng businesses.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#services" class="btn btn-light btn-lg">Our Services</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">Get Free Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Why Choose Thetha Nathi?</h2>
+                    <p class="lead">Your Affordable Contract Cleaning Services Partner</p>
+                    <p>Choosing Thetha Nathi means working with an NCCA registered and ISO 9001:2015 certified cleaning company whose reliable and forward-thinking approach has earned the trust of all our valued clients.</p>
+                    <p>At Thetha Nathi we understand that a clean office environment is a key component to a modern, effective organization. Hygiene is paramount to a company's brand persona and client perception - while playing a major role in employee health and wellbeing.</p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary me-3">Contact Us</a>
+                        <a href="mailto:mavis@tnifacilitiesgroup.co.za" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>mavis@tnifacilitiesgroup.co.za
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Professional Cleaning" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Cleaning Services</h2>
+                <p class="lead">Comprehensive cleaning solutions tailored to your business needs</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mx-auto">
+                                <i class="fas fa-building text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Office Cleaning</h5>
+                            <p class="card-text">Regular and deep cleaning services for offices of all sizes, including high-traffic areas and meeting rooms.</p>
+                            <a href="#" class="btn btn-link text-decoration-none">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mx-auto">
+                                <i class="fas fa-hand-sparkles text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Hygiene Services</h5>
+                            <p class="card-text">Comprehensive hygiene solutions and equipment supplies to maintain the highest sanitation standards.</p>
+                            <a href="#" class="btn btn-link text-decoration-none">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mx-auto">
+                                <i class="fas fa-tshirt text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Laundry Services</h5>
+                            <p class="card-text">Professional laundry services for hospitality industries and businesses with uniform requirements.</p>
+                            <a href="#" class="btn btn-link text-decoration-none">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon mx-auto">
+                                <i class="fas fa-hotel text-white fa-2x"></i>
+                            </div>
+                            <h5 class="card-title">Housekeeping</h5>
+                            <p class="card-text">Specialized housekeeping services for the hospitality industry and corporate environments.</p>
+                            <a href="#" class="btn btn-link text-decoration-none">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4 stat-card">
+                    <div class="stat-number">14+</div>
+                    <p class="text-muted">Years Experience</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4 stat-card">
+                    <div class="stat-number">500+</div>
+                    <p class="text-muted">Satisfied Clients</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4 stat-card">
+                    <div class="stat-number">75,000</div>
+                    <p class="text-muted">SQM Largest Site</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4 stat-card">
+                    <div class="stat-number">24/7</div>
+                    <p class="text-muted">Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Certifications</h2>
+                <p class="lead">Quality and professionalism you can trust</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="certification-badge">
+                        <i class="fas fa-award fa-3x text-primary"></i>
+                    </div>
+                    <h4>ISO 9001:2015</h4>
+                    <p>Certified quality management system ensuring consistent service delivery.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="certification-badge">
+                        <i class="fas fa-certificate fa-3x text-primary"></i>
+                    </div>
+                    <h4>NCCA Registered</h4>
+                    <p>Registered with the National Contract Cleaners Association of South Africa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Commitment to Sustainability</h2>
+                <p class="lead">Creating a cleaner future with every decision</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-leaf fa-2x text-success"></i>
+                    </div>
+                    <h5>Eco-Friendly Products</h5>
+                    <p>We eliminate harmful VOCs and use environmentally friendly cleaning solutions.</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-tint fa-2x text-info"></i>
+                    </div>
+                    <h5>Water Conservation</h5>
+                    <p>Implementing low-moisture practices to reduce water usage in our operations.</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-recycle fa-2x text-success"></i>
+                    </div>
+                    <h5>Waste Management</h5>
+                    <p>Strategic recycling programs and reduced plastic usage across all operations.</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="sustainability-icon">
+                        <i class="fas fa-laptop fa-2x text-primary"></i>
+                    </div>
+                    <h5>Modern Technology</h5>
+                    <p>Utilizing the latest equipment and methods for efficient, effective cleaning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-4">Ready for a Cleaner Workspace?</h2>
+            <p class="lead mb-4">Contact us today for a free, no-obligation quote tailored to your cleaning needs.</p>
+            <a href="#" class="btn btn-light btn-lg me-3">Get Free Assessment</a>
+            <a href="tel:+270710721321" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-phone me-2"></i>+27 (0)71 072 1321
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="https://tnifacilitiesgroup.co.za/wp-content/uploads/2023/10/tni-logo.png" alt="TNI Facilities" height="50" class="mb-3">
+                    <p>Professional cleaning services with over 14 years of experience serving businesses throughout Gauteng. NCCA registered and ISO 9001:2015 certified.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#certifications">Certifications</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Gauteng, South Africa</li>
+                        <li><i class="fas fa-phone me-2"></i> +27 (0)71 072 1321</li>
+                        <li><i class="fas fa-envelope me-2"></i> mavis@tnifacilitiesgroup.co.za</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li>Monday - Friday: 8AM - 5PM</li>
+                        <li>Saturday: 8AM - 1PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-facebook fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Thetha Nathi Facilities Group. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Create floating bubbles
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble floating';
+            
+            const size = Math.random() * 80 + 40;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.top = Math.random() * 100 + '%';
+            bubble.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            bubble.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('bubbles-container').appendChild(bubble);
+            
+            // Random pop effect
+            setTimeout(() => {
+                if (Math.random() > 0.7) {
+                    bubble.classList.remove('floating');
+                    bubble.classList.add('popping');
+                    setTimeout(() => {
+                        bubble.remove();
+                        createBubble();
+                    }, 600);
+                }
+            }, (Math.random() * 10000 + 5000));
+        }
+
+        // Create initial bubbles
+        for (let i = 0; i < 8; i++) {
+            createBubble();
+        }
+
+        // Click bubble effect
+        document.addEventListener('click', function(e) {
+            const clickBubble = document.createElement('div');
+            clickBubble.className = 'click-bubble';
+            
+            const size = Math.random() * 30 + 20;
+            clickBubble.style.width = size + 'px';
+            clickBubble.style.height = size + 'px';
+            clickBubble.style.left = e.clientX - size/2 + 'px';
+            clickBubble.style.top = e.clientY - size/2 + 'px';
+            
+            document.body.appendChild(clickBubble);
+            
+            setTimeout(() => {
+                clickBubble.remove();
+            }, 800);
+        });
+
+        // Enhanced button click effects
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create multiple small bubbles on button click
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const bubble = document.createElement('div');
+                        bubble.className = 'click-bubble';
+                        
+                        const size = Math.random() * 20 + 10;
+                        bubble.style.width = size + 'px';
+                        bubble.style.height = size + 'px';
+                        
+                        const rect = button.getBoundingClientRect();
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height / 2;
+                        
+                        const angle = (Math.PI * 2 * i) / 5;
+                        const distance = 30;
+                        const x = centerX + Math.cos(angle) * distance;
+                        const y = centerY + Math.sin(angle) * distance;
+                        
+                        bubble.style.left = x - size/2 + 'px';
+                        bubble.style.top = y - size/2 + 'px';
+                        bubble.style.background = 'radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent)';
+                        
+                        document.body.appendChild(bubble);
+                        
+                        setTimeout(() => {
+                            bubble.remove();
+                        }, 800);
+                    }, i * 50);
+                }
+            });
+        });
+
+        // Add hover bubble effect to service cards
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const rect = card.getBoundingClientRect();
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const bubble = document.createElement('div');
+                        bubble.className = 'bubble';
+                        bubble.style.position = 'absolute';
+                        bubble.style.pointerEvents = 'none';
+                        
+                        const size = Math.random() * 30 + 20;
+                        bubble.style.width = size + 'px';
+                        bubble.style.height = size + 'px';
+                        bubble.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                        bubble.style.top = (rect.top + rect.height) + 'px';
+                        bubble.style.zIndex = '10';
+                        
+                        document.body.appendChild(bubble);
+                        
+                        // Animate upward
+                        let pos = rect.top + rect.height;
+                        const animation = setInterval(() => {
+                            pos -= 2;
+                            bubble.style.top = pos + 'px';
+                            bubble.style.opacity = parseFloat(bubble.style.opacity || 0.6) - 0.02;
+                            
+                            if (parseFloat(bubble.style.opacity) <= 0) {
+                                clearInterval(animation);
+                                bubble.remove();
+                            }
+                        }, 20);
+                    }, i * 100);
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.service-card, .stat-card, .certification-badge').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Create periodic bubbles in hero section
+        setInterval(() => {
+            const heroSection = document.querySelector('.hero-section');
+            if (heroSection) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.position = 'absolute';
+                
+                const size = Math.random() * 60 + 30;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.bottom = '-50px';
+                
+                heroSection.appendChild(bubble);
+                
+                // Animate upward
+                let pos = -50;
+                const animation = setInterval(() => {
+                    pos -= 1.5;
+                    bubble.style.bottom = Math.abs(pos) + 'px';
+                    bubble.style.opacity = parseFloat(bubble.style.opacity || 0.6) - 0.005;
+                    
+                    if (parseFloat(bubble.style.opacity) <= 0 || Math.abs(pos) > 600) {
+                        clearInterval(animation);
+                        bubble.remove();
+                    }
+                }, 20);
+            }
+        }, 2000);
+
+        // Add sparkle effect on stat numbers
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            stat.addEventListener('mouseenter', function() {
+                const rect = stat.getBoundingClientRect();
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.style.position = 'fixed';
+                        sparkle.style.width = '4px';
+                        sparkle.style.height = '4px';
+                        sparkle.style.borderRadius = '50%';
+                        sparkle.style.background = 'linear-gradient(135deg, #0056b3, #003d82)';
+                        sparkle.style.pointerEvents = 'none';
+                        sparkle.style.zIndex = '1000';
+                        
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height / 2;
+                        const angle = (Math.PI * 2 * i) / 8;
+                        const distance = 50;
+                        
+                        sparkle.style.left = centerX + 'px';
+                        sparkle.style.top = centerY + 'px';
+                        
+                        document.body.appendChild(sparkle);
+                        
+                        let dist = 0;
+                        const sparkleAnim = setInterval(() => {
+                            dist += 2;
+                            const x = centerX + Math.cos(angle) * dist;
+                            const y = centerY + Math.sin(angle) * dist;
+                            sparkle.style.left = x + 'px';
+                            sparkle.style.top = y + 'px';
+                            sparkle.style.opacity = 1 - (dist / 50);
+                            
+                            if (dist >= 50) {
+                                clearInterval(sparkleAnim);
+                                sparkle.remove();
+                            }
+                        }, 20);
+                    }, i * 30);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
